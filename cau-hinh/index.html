@@ -1,0 +1,585 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tự chọn thang máy gia đình trục vít thelift+: số tầng, cỡ cabin, màu khung, kính, cửa, nội thất cabin. Xem hình 3D và giá ước tính ngay. Gọi/Zalo 0902 96 35 75.">
+<link rel="canonical" href="https://thangmaytrucvit.vn/cau-hinh/">
+</head><body>
+<title>Cấu hình thang thelift+ 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Bố cục: thanh trên (logo, dòng thang, nhận giá) · khung 3D giữa · bảng cấu hình gập mở bên phải; điện thoại: 3D trên, bảng dưới */
+:root{
+  --bg:#0d0f12; --panel:#16191e; --panel2:#1d2127; --ink:#eef0f2; --soft:#9aa2ab; --line:#2a2f36;
+  --red:#d6262b; --gold:#e3b05c;
+  --f-body:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+.top{display:flex;align-items:center;gap:14px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1}
+.logo b{color:var(--red)}
+.logo small{display:block;font-size:10px;font-weight:500;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.models{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.models .lbl{font-size:10px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
+.mtabs{display:flex;border:1px solid var(--line);max-width:100%;overflow-x:auto}
+.mtabs button{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;background:none;color:var(--soft);border:0;border-right:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.mtabs button:last-child{border-right:0}
+.mtabs button i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border:1px solid rgba(255,255,255,.35)}
+.models-in button{flex:1 1 45%}
+.mtabs button[aria-pressed="true"]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.cta{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;background:var(--red);color:#fff;border:0;cursor:pointer;white-space:nowrap}
+.main{display:grid;grid-template-columns:1fr 360px;min-height:0}
+.view{position:relative;min-height:0;min-width:0;background:radial-gradient(ellipse at 50% 35%,#2a2f37 0%,#0d0f12 70%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.info{position:absolute;left:16px;top:16px;width:min(280px,calc(100% - 32px));background:rgba(22,25,30,.88);border:1px solid var(--line);padding:14px 16px;backdrop-filter:blur(6px)}
+.info h2{margin:0 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.info p{margin:0 0 8px;color:var(--soft);font-size:13px;line-height:1.5}
+.info ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:13px}
+.info li::before{content:"▷ ";color:var(--red)}
+.info .x{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--soft);font-size:18px;cursor:pointer}
+.sim{position:absolute;right:16px;top:16px;width:210px;background:rgba(22,25,30,.9);border:1px solid var(--line);padding:10px 12px;display:grid;gap:8px;font-size:12px}
+.sim b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.sim label{display:grid;gap:3px;color:var(--soft)}
+.sim select{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:7px}
+.sim .cta:disabled{opacity:.5;cursor:wait}
+.simmsg{color:var(--gold);min-height:1em;line-height:1.35}
+.floors{position:absolute;left:16px;bottom:16px;display:flex;flex-direction:column-reverse;gap:4px}
+.floors button{font:600 12px var(--f-mono);width:44px;height:34px;background:rgba(22,25,30,.88);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.floors button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.hint{position:absolute;right:16px;bottom:16px;font-size:12px;color:var(--soft);background:rgba(13,15,18,.6);padding:4px 8px}
+.side{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;min-height:0;display:flex;flex-direction:column}
+.side h1{font-size:15px;margin:0;padding:16px 18px 12px;font-weight:700}
+.acc{border-top:1px solid var(--line)}
+.acc>button{width:100%;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--panel2);border:0;color:var(--ink);font:700 13px var(--f-body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-align:left}
+.acc>button .n{font-family:var(--f-mono);font-weight:500;color:var(--soft);width:16px}
+.acc>button .c{margin-left:auto;color:var(--soft);transition:transform .2s}
+.acc>button[aria-expanded="true"] .c{transform:rotate(180deg)}
+.body{padding:6px 18px 18px;display:grid;gap:16px}
+.q h3{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px var(--f-body);min-width:44px;padding:9px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);cursor:pointer;flex:1 1 auto}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.card{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.card b{font-size:13px}
+.card span{font-size:11px;color:var(--soft);font-family:var(--f-mono)}
+.card[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:46px;height:46px;border:2px solid var(--line);cursor:pointer;padding:0;position:relative}
+.sw button[aria-pressed="true"]{border-color:var(--ink);outline:2px solid var(--bg);outline-offset:-5px}
+.swname{font-size:12px;color:var(--ink);margin-top:6px}
+.doors{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
+.doors select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}
+.plan{width:120px;height:120px}
+.dtog{display:grid;gap:6px}
+.dtog label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.extra{border-top:1px solid var(--line);margin-top:auto}
+.extra button{width:100%;padding:14px 18px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:700 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;text-align:left;cursor:pointer}
+.extra .row{display:flex}
+.extra .row button{border-right:1px solid var(--line)}
+.extra .row button:last-child{border-right:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:600;font-size:13px;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:40;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.mbox{background:var(--panel);border:1px solid var(--line);width:min(520px,100%);max-height:100%;overflow:auto;padding:22px;display:grid;gap:14px;position:relative}
+.mbox h2{margin:0;font-size:18px}
+.mbox .price{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.mbox dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13px}
+.mbox dt{color:var(--soft)} .mbox dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.mbox .fine{font-size:12px;color:var(--soft);line-height:1.5}
+.mbox label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--soft)}
+.mbox input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px}
+.mbox pre{white-space:pre-wrap;font:12px var(--f-mono);background:var(--bg);border:1px dashed var(--line);padding:10px;margin:0}
+.mbox .phone{font-family:var(--f-mono);color:var(--gold);font-size:18px;user-select:all}
+.mbox .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--soft);font-size:22px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:860px){
+  .app{height:auto}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .main>*,.top>*{min-width:0}
+  .top{flex-wrap:wrap}
+  .cta{flex:1}
+  .hint{display:none}
+  .view{height:70vh;min-height:460px}
+  .sim{left:16px;right:16px;top:10px;width:auto;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
+  .sim b,.sim .cta,.simmsg{grid-column:1/-1}
+  .sim .cta{padding:10px}
+  .view{height:62vh;min-height:380px}
+  .side{border-left:0;border-top:1px solid var(--line)}
+  .models{order:3;flex-basis:100%;align-items:stretch}
+  .info{display:none}
+}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="logo">thelift<b>+</b><small>Thang máy trục vít</small></div>
+    <div class="models"><span class="lbl">Màu khung nhôm giếng thang</span><div class="mtabs" id="mtabs"></div></div>
+    <button class="cta" id="btnPrice">Nhận giá ước tính</button>
+  </header>
+  <div class="main">
+    <div class="view">
+      <canvas id="cv" aria-label="Mô hình 3D thang theo cấu hình đang chọn, kéo để xoay"></canvas>
+      <div class="info" id="info"></div>
+      <div class="floors" id="floors" aria-label="Chạy thử cabin"></div>
+      <div class="sim" id="sim">
+        <b>Giả lập đi thang</b>
+        <label for="simFrom">Người đứng ở<select id="simFrom"></select></label>
+        <label for="simTo">Muốn đến<select id="simTo"></select></label>
+        <button type="button" class="cta" id="simGo">Gọi thang</button>
+        <span id="simMsg" class="simmsg"></span>
+      </div>
+      <div class="hint">Bấm số tầng: thang chạy tới, cửa mở · bấm lại để đóng/mở cửa · kéo để xoay</div>
+    </div>
+    <aside class="side">
+      <h1>Cấu hình thang</h1>
+      <div class="acc"><button aria-expanded="true" data-acc="a1"><span class="n">1</span>Kết cấu<span class="c">▾</span></button>
+        <div class="body" id="a1">
+          <div class="q"><h3>Dòng thang</h3><div class="seg models-in" id="o-model"></div></div>
+          <div class="q"><h3>Số điểm dừng</h3><div class="seg" id="o-stops"></div></div>
+          <div class="q"><h3>Kích thước cabin (mm)</h3><div class="cards" id="o-size"></div></div>
+          <div class="q"><h3>Vị trí lắp</h3><div class="seg" id="o-place"></div></div>
+        </div></div>
+      <div class="acc"><button aria-expanded="false" data-acc="a2"><span class="n">2</span>Bên ngoài<span class="c">▾</span></button>
+        <div class="body" id="a2" hidden>
+          <div class="q"><h3>Vách kính giếng thang</h3><div class="seg" id="o-wall"></div></div>
+          <div class="q"><h3>Loại kính</h3><div class="seg" id="o-glass"></div></div>
+          <div class="q"><h3>Màu khung nhôm</h3><div class="sw" id="o-color"></div><div class="swname" id="colorName"></div></div>
+          <div class="q"><h3>Màu cửa giống khung</h3><div class="seg" id="o-doorsame"></div></div>
+          <div class="q" id="doorNote"><h3>Vị trí cửa</h3><div style="font-size:13px">Cửa mỗi tầng hướng ra chiếu nghỉ, cầu thang bộ chạy vòng 3 mặt giếng.</div></div>
+          <div class="q" id="q-doors"><h3>Vị trí cửa từng tầng</h3>
+            <div class="doors">
+              <svg class="plan" id="plan" viewBox="0 0 120 120" aria-hidden="true"></svg>
+              <div class="dtog"><select id="doorFloor" aria-label="Chọn tầng"></select><div id="doorSides"></div></div>
+            </div></div>
+        </div></div>
+      <div class="acc"><button aria-expanded="false" data-acc="a3"><span class="n">3</span>Bên trong<span class="c">▾</span></button>
+        <div class="body" id="a3" hidden>
+          <div class="q"><h3>Sàn cabin</h3><div class="sw" id="o-floor"></div><div class="swname" id="floorName"></div></div>
+          <div class="q" id="q-deco"><h3>Vách trang trí</h3><div class="sw" id="o-deco"></div><div class="swname" id="decoName"></div></div>
+          <div class="q"><h3>Bảng điều khiển</h3><div class="seg" id="o-panel"></div></div>
+          <div class="q"><h3>Đèn LED hắt sáng</h3><div class="seg" id="o-led"></div></div>
+        </div></div>
+      <div class="extra">
+        <button id="btnArch">Dành cho kiến trúc sư</button>
+        <div class="row"><button id="btnShare">Chia sẻ</button><button id="btnReset">Đặt lại</button></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="x" data-close aria-label="Đóng">×</button>
+  <h2 id="mTitle">Giá ước tính</h2>
+  <div class="price" id="mPrice"></div>
+  <dl id="mRows"></dl>
+  <div class="fine">Đã gồm VAT, giếng khung nhôm kính, cửa tầng tự động, vận chuyển, lắp đặt, kiểm định. Chưa gồm sửa mặt bằng, đục sàn, hố nông (nếu cần), xin phép xây dựng. Báo giá chính xác gửi sau khi khảo sát miễn phí.</div>
+  <label for="f-name">Tên anh/chị<input id="f-name" autocomplete="name"></label>
+  <label for="f-phone">Số điện thoại / Zalo<input id="f-phone" inputmode="tel" autocomplete="tel"></label>
+  <label for="f-addr">Khu vực công trình<input id="f-addr"></label>
+  <pre id="mSum"></pre>
+  <button class="cta" id="btnCopy">Chép cấu hình gửi Zalo</button>
+  <div class="fine">Dán vào Zalo hoặc gọi: <span class="phone">0902 96 35 75</span></div>
+</div></div>
+<div class="modal" id="arch" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <button class="x" data-close aria-label="Đóng">×</button>
+  <h2 id="aTitle">Dành cho kiến trúc sư</h2>
+  <div class="fine" style="font-size:14px;color:var(--ink)">Cần bản vẽ CAD mặt bằng giếng thang, mặt cắt hố pit 70 mm và tải trọng lên sàn cho cấu hình này? Gửi cấu hình qua Zalo, kỹ thuật Hòa Bình gửi bản vẽ trong ngày làm việc.</div>
+  <div class="fine">Zalo / điện thoại: <span class="phone">0902 96 35 75</span> · thangmaytrucvit.vn</div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MODELS={
+  base:{name:'Base',info:'Dòng thang cho nhà xây mới, chừa sẵn giếng thang. Gọn, bền, giá tốt.',pts:['Điều khiển PLC Mitsubishi, servo Delta','Khung nhôm sơn tĩnh điện','Cửa bản lề tự động'],p4:450,add:90,sub:70,door:'hinge',cabin:true,glassNote:'Kính dán 8,38 mm, chia ô',warranty:'3 năm (trục vít 5 năm)',stdColors:['fj','d']},
+  lite:{name:'Lite',info:'Sàn nâng cho nhà cải tạo và người lớn tuổi. Hố pit chỉ 70 mm, ít đục phá.',pts:['Servo Mitsubishi','Khung nhôm mạ anod','Cửa lùa tự động'],p4:690,add:90,sub:70,door:'slide',cabin:false,glassNote:'Kính dán 10,38 mm tấm lớn',warranty:'5 năm',custom:true},
+  classic:{name:'Classic',info:'Cabin kín cho nhà phố và biệt thự. Vách trang trí, đèn hắt sáng.',pts:['Servo Mitsubishi','Khung nhôm mạ anod','Cửa lùa tự động'],p4:850,add:90,sub:70,door:'slide',cabin:true,glassNote:'Kính dán 10,38 mm tấm lớn',warranty:'5 năm',custom:true},
+  signature:{name:'Signature',info:'Cabin riêng cho biệt thự, lắp được ngoài trời. Kính liền khối, cửa viền đèn.',pts:['Khung mạ anod màu theo nội thất','Cửa lùa kính toàn phần, viền đèn','Kính dán 10,38 mm liền khối'],p4:1050,p4hi:1300,add:100,sub:80,door:'frameless',cabin:true,glassNote:'Kính dán 10,38 mm liền khối',warranty:'5 năm'}
+};
+const SIZES={s:{n:'Size S',w:650,d:900},m:{n:'Size M',w:900,d:1100},l:{n:'Size L',w:1000,d:1300},xl:{n:'Size XL',w:1100,d:1400}}; // kích thước cabin (sàn); giếng thông thủy = cabin + 400 ngang, + 350 sâu
+const COLORS={fj:{n:'Đen mịn',c:'#2d2e30'},y:{n:'Nâu thu',c:'#4a3d36'},fv:{n:'Champagne',c:'#a6a29b'},d:{n:'Trắng',c:'#ecece8'}};
+const GLASS={trong:{n:'Trong',c:'#bfe0ea',o:.3,r:.05},mo:{n:'Mờ sữa',c:'#f2f4f5',o:.72,r:.6},khoi:{n:'Xám khói',c:'#46525a',o:.45,r:.05},hoa:{n:'Hoa văn',c:'#dfe9ec',o:.5,r:.35}};
+const WALLS={full:'Toàn bộ',half:'Nửa trên',none:'Không'};
+const FLOORS={da:{n:'Đá sáng',c:'#d9d3c8'},go:{n:'Gỗ sồi',c:'#a8794b'},oc:{n:'Gỗ óc chó',c:'#5a3b26'},den:{n:'Đá đen',c:'#2a2c2e'}};
+const DECOS={go:{n:'Vân gỗ',c:'#9a6a43'},trang:{n:'Trắng mờ',c:'#e8e6e0'},da:{n:'Đá xám',c:'#7a7d80'},guong:{n:'Gương đồng',c:'#b58a5a'}};
+const PANELS={trang:'Trắng',den:'Đen',inox:'Inox'};
+const SIDES=[['C','Trái'],['B','Trước'],['A','Phải']];
+
+const DEF={model:'classic',stops:4,size:'xl',place:'cauthang',wall:'full',glass:'trong',color:'fj',doorSame:true,doors:{},floor:'da',deco:'go',panel:'den',led:true,at:1,dfl:1};
+let st=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem('thelift3d3')||'null'); if(s) st=Object.assign(st,s,{at:1});}catch(e){}
+function doorsOf(f){ if(!st.doors[f]) st.doors[f]={C:false,B:true,A:false}; return st.doors[f]; }
+
+/* ---------- giao diện ---------- */
+function segBtns(key,list,cur){return list.map(([v,t])=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${esc(t)}</button>`).join('');}
+function swBtns(key,obj,cur){return Object.entries(obj).map(([k,v])=>`<button type="button" data-k="${key}" data-v="${k}" aria-pressed="${cur===k}" title="${esc(v.n)}" style="background:${v.c}"></button>`).join('');}
+function renderUI(){
+  const m=MODELS[st.model];
+  $('mtabs').innerHTML=Object.entries(COLORS).map(([k,v])=>`<button type="button" data-k="color" data-v="${k}" aria-pressed="${st.color===k}"><i style="background:${v.c}"></i>${esc(v.n)}</button>`).join('');
+  $('o-model').innerHTML=Object.entries(MODELS).map(([k,v])=>`<button type="button" data-k="model" data-v="${k}" aria-pressed="${st.model===k}">${esc(v.name)} · ${v.cabin?(k==='signature'?'Cabin riêng':'Cabin'):'Sàn nâng'}</button>`).join('');
+  $('info').innerHTML=`<button class="x" id="infoX" aria-label="Ẩn">×</button><h2>thelift+ ${esc(m.name)} · ${m.cabin?'Cabin':'Sàn nâng (không cabin)'}</h2><p>${esc(m.info)}</p><ul>${m.pts.map(p=>'<li>'+esc(p)+'</li>').join('')}</ul>`;
+  $('o-stops').innerHTML=segBtns('stops',[2,3,4,5,6].map(n=>[n,n]),st.stops);
+  $('o-size').innerHTML=Object.entries(SIZES).map(([k,v])=>`<button type="button" class="card" data-k="size" data-v="${k}" aria-pressed="${st.size===k}"><b>${esc(v.n)}</b><span>${v.w} x ${v.d} mm</span></button>`).join('');
+  $('o-place').innerHTML=segBtns('place',[['cauthang','Giữa cầu thang bộ'],['trong','Trong nhà'],['ngoai','Ngoài trời']],st.place);
+  $('q-doors').hidden=st.place==='cauthang';
+  $('doorNote').hidden=st.place!=='cauthang';
+  $('o-wall').innerHTML=segBtns('wall',Object.entries(WALLS),st.wall);
+  $('o-glass').innerHTML=segBtns('glass',Object.entries(GLASS).map(([k,v])=>[k,v.n]),st.glass);
+  $('o-color').innerHTML=swBtns('color',COLORS,st.color);
+  $('colorName').textContent=COLORS[st.color].n+(st.model==='base'&&!m.stdColors.includes(st.color)?' · cần nâng mạ anod (+15–20 triệu)':'');
+  $('o-doorsame').innerHTML=segBtns('doorSame',[['1','Có'],['0','Không']],st.doorSame?'1':'0');
+  $('doorFloor').innerHTML=Array.from({length:st.stops},(_,i)=>`<option value="${i+1}" ${st.dfl===i+1?'selected':''}>${i===0?'Tầng trệt':'Lầu '+i}</option>`).join('');
+  const d=doorsOf(st.dfl);
+  $('doorSides').innerHTML=SIDES.map(([k,t])=>`<label>${k}: ${t}<span class="seg" style="flex:0 0 auto"><button type="button" data-door="${k}" data-v="0" aria-pressed="${!d[k]}">Không</button><button type="button" data-door="${k}" data-v="1" aria-pressed="${d[k]}">Có</button></span></label>`).join('');
+  $('plan').innerHTML=`<rect x="25" y="25" width="70" height="70" fill="none" stroke="#9aa2ab" stroke-width="2"/>
+   <rect x="${d.C?14:20}" y="38" width="6" height="44" fill="${d.C?'#d6262b':'#2a2f36'}"/><text x="6" y="64" fill="#9aa2ab" font-size="11" font-family="monospace">C</text>
+   <rect x="38" y="${d.B?100:95}" width="44" height="6" fill="${d.B?'#d6262b':'#2a2f36'}"/><text x="56" y="118" fill="#9aa2ab" font-size="11" font-family="monospace">B</text>
+   <rect x="${d.A?100:95}" y="38" width="6" height="44" fill="${d.A?'#d6262b':'#2a2f36'}"/><text x="108" y="64" fill="#9aa2ab" font-size="11" font-family="monospace">A</text>`;
+  $('o-floor').innerHTML=swBtns('floor',FLOORS,st.floor); $('floorName').textContent=FLOORS[st.floor].n;
+  $('q-deco').hidden=false;
+  $('o-deco').innerHTML=swBtns('deco',DECOS,st.deco); $('decoName').textContent=DECOS[st.deco].n;
+  $('o-panel').innerHTML=segBtns('panel',Object.entries(PANELS),st.panel);
+  $('o-led').innerHTML=segBtns('led',[['1','Bật'],['0','Tắt']],st.led?'1':'0');
+  $('floors').innerHTML=Array.from({length:st.stops},(_,i)=>`<button type="button" data-f="${i+1}" aria-pressed="${st.at===i+1}">${i===0?'T':i}</button>`).join('');
+  const fl=Array.from({length:st.stops},(_,i)=>[i+1,i===0?'Tầng trệt':'Lầu '+i]);
+  const vf=+$('simFrom').value||1, vt=+$('simTo').value||Math.min(3,st.stops);
+  $('simFrom').innerHTML=fl.map(([v,t])=>`<option value="${v}" ${v===Math.min(vf,st.stops)?'selected':''}>${t}</option>`).join('');
+  $('simTo').innerHTML=fl.map(([v,t])=>`<option value="${v}" ${v===Math.min(vt,st.stops)?'selected':''}>${t}</option>`).join('');
+}
+
+/* ---------- giá ---------- */
+function fmt(tr){return tr>=1000?(tr/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ':tr.toLocaleString('vi-VN')+' triệu';}
+function calc(){
+  const m=MODELS[st.model],rows=[];let lo=m.p4,hi=m.p4hi||m.p4;
+  rows.push(['thelift+ '+m.name+' · 4 điểm dừng',m.p4hi?fmt(m.p4)+' – '+fmt(m.p4hi):fmt(m.p4)]);
+  const d=st.stops-4;
+  if(d>0){lo+=d*m.add;hi+=d*m.add;rows.push(['Thêm '+d+' điểm dừng','+'+fmt(d*m.add)]);}
+  if(d<0){lo+=d*m.sub;hi+=d*m.sub;rows.push(['Bớt '+(-d)+' điểm dừng','−'+fmt(-d*m.sub)]);}
+  if(st.model==='base'&&!m.stdColors.includes(st.color)){lo+=15;hi+=20;rows.push(['Nâng khung mạ anod','+15 – 20 triệu']);}
+  rows.push(['Bảo hành',m.warranty]);
+  return {lo,hi,rows,txt:lo===hi?fmt(lo):fmt(lo)+' – '+fmt(hi)};
+}
+function summary(){
+  const m=MODELS[st.model],c=calc(),L=['CẤU HÌNH THANG thelift+'];
+  const nm=$('f-name').value.trim(),ph=$('f-phone').value.trim(),ad=$('f-addr').value.trim();
+  if(nm)L.push('Khách: '+nm); if(ph)L.push('SĐT/Zalo: '+ph); if(ad)L.push('Khu vực: '+ad);
+  L.push('Dòng: '+m.name+' · '+st.stops+' điểm dừng · lắp '+(st.place==='trong'?'trong nhà':'ngoài trời'));
+  L.push(SIZES[st.size].n+' · cabin '+SIZES[st.size].w+' x '+SIZES[st.size].d+' mm');
+  L.push('Vách kính: '+WALLS[st.wall]+' · kính '+GLASS[st.glass].n+' · khung '+COLORS[st.color].n+(st.doorSame?'':' · cửa khác màu khung'));
+  const dl=[];for(let f=1;f<=st.stops;f++){const d=doorsOf(f);dl.push((f===1?'T':'L'+(f-1))+':'+SIDES.filter(s=>d[s[0]]).map(s=>s[1]).join('+'));}
+  L.push('Cửa: '+dl.join(', '));
+  L.push('Sàn: '+FLOORS[st.floor].n+' · vách '+DECOS[st.deco].n+' · bảng ĐK '+PANELS[st.panel]+' · LED '+(st.led?'bật':'tắt'));
+  L.push('Giá ước tính: '+c.txt);
+  return L.join('\n');
+}
+
+/* ---------- 3D ---------- */
+const cv=$('cv');
+let renderer,scene,camera,controls,root,cabin,okGL=true;
+try{
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.shadowMap.enabled=true;
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(32,1,.1,200);
+  controls=new THREE.OrbitControls(camera,cv);
+  controls.enableDamping=true;controls.enablePan=false;controls.minDistance=4;controls.maxDistance=40;
+  controls.maxPolarAngle=Math.PI*.55;controls.autoRotate=true;controls.autoRotateSpeed=.6;
+  controls.addEventListener('start',()=>{controls.autoRotate=false;camTo=null;});
+  scene.add(new THREE.HemisphereLight(0xffffff,0x30343a,.75));
+  const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(6,14,9);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:20,bottom:-2});scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xffe7c7,.35);fill.position.set(-8,6,-6);scene.add(fill);
+}catch(e){okGL=false;}
+
+const FH=3.0; // chiều cao 1 tầng (m)
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.15,roughness:.6},o||{}));}
+function box(w,h,d,m,x,y,z,parent){const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=true;g.receiveShadow=true;(parent||root).add(g);return g;}
+
+function build(){
+  if(!okGL) return;
+  if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+  root=new THREE.Group();scene.add(root);
+  doorPivots.length=0; target=null; pending=null;
+  if(sim){sim=null;$('simGo').disabled=false;simMsg('');} if(person) person.g.visible=false;
+  const m=MODELS[st.model],sz=SIZES[st.size],n=st.stops;
+  const W=sz.w/1000+.4+.22, D=sz.d/1000+.35+.22, H=n*FH+.9; // giếng ngoài (trụ 110 mỗi bên), thêm phần đỉnh
+  const STAIR=st.place==='cauthang'; shaftD=D;
+  const fcol=new THREE.Color(COLORS[st.color].c);
+  const frameM=mat(fcol,{metalness:.55,roughness:.35});
+  const doorM=st.doorSame?frameM:mat(0x1b1d20,{metalness:.5,roughness:.35});
+  const g=GLASS[st.glass];
+  const glassM=new THREE.MeshStandardMaterial({color:g.c,transparent:true,opacity:g.o,roughness:g.r,metalness:0,depthWrite:false,side:THREE.DoubleSide});
+  const solidM=mat(fcol,{metalness:.2,roughness:.7});
+  const p=.06; // tiết diện trụ nhôm
+  // nền, hố pit
+  const ground=new THREE.Mesh(STAIR?new THREE.PlaneGeometry(W+5,D+6):new THREE.CircleGeometry(9,48),mat(st.place==='ngoai'?0x3c4434:STAIR?0x6e5038:0x2a2d31,{roughness:.8}));
+  ground.rotation.x=-Math.PI/2;ground.position.z=STAIR?1:0;ground.receiveShadow=true;root.add(ground);
+  if(!STAIR){ // sàn các tầng (cắt ngang phía sau-trái để thấy vị trí tầng)
+    const slabM=mat(0x8c8a85,{roughness:.9});
+    for(let i=1;i<n;i++){box(3.2,.2,2.6,slabM,-W/2-1.6-.02,i*FH-.1,-.3);}
+  } else {
+    // cầu thang bộ bậc rời chạy vòng 3 mặt giếng (trái → sau → phải), cửa thang hướng ra chiếu nghỉ phía trước
+    const SW=.8, wood=mat(0xa8774a,{roughness:.5}), steel=mat(0x1c1d20,{metalness:.6,roughness:.4});
+    const railG=new THREE.MeshStandardMaterial({color:0xd8ecf2,transparent:true,opacity:.2,roughness:.05,depthWrite:false,side:THREE.DoubleSide});
+    const xL=-W/2-SW/2-.03, xR=W/2+SW/2+.03, zF=D/2, zB=-D/2-SW/2-.03;
+    const LA=zF-zB, LB=xR-xL, LC=zF-zB, L=LA+LB+LC, N=18, tr=Math.min(.34,L/N*.92);
+    const rail=(x,y,z,len,ry)=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(len,.95),railG);pl.position.set(x,y+.5,z);pl.rotation.y=ry;root.add(pl);};
+    for(let f=0;f<n-1;f++){
+      for(let j=1;j<N;j++){
+        const s=j/N*L, y=f*FH+j*FH/N;
+        if(s<LA){const z=zF-s;box(SW,.06,tr,wood,xL,y,z);rail(xL-SW/2,y,z,tr,Math.PI/2);}
+        else if(s<LA+LB){const x=xL+(s-LA);box(tr,.06,SW,wood,x,y,zB);rail(x,y,zB-SW/2,tr,0);}
+        else {const z=zB+(s-LA-LB);box(SW,.06,tr,wood,xR,y,z);rail(xR+SW/2,y,z,tr,Math.PI/2);}
+      }
+      // dầm thép đỡ bậc (mỗi mặt 1 thanh dốc)
+      const y0=f*FH, k=FH/L;
+      const beamS=(x1,z1,y1,x2,z2,y2)=>{const a=new THREE.Vector3(x1,y1,z1),b=new THREE.Vector3(x2,y2,z2),len=a.distanceTo(b);const g=new THREE.Mesh(new THREE.BoxGeometry(.06,.12,len),steel);g.position.copy(a.clone().add(b).multiplyScalar(.5));g.lookAt(b);root.add(g);};
+      // dầm đặt chính giữa bề rộng bậc
+      beamS(xL,zF,y0-.1,xL,zB,y0+LA*k-.1);
+      beamS(xL,zB,y0+LA*k-.1,xR,zB,y0+(LA+LB)*k-.1);
+      beamS(xR,zB,y0+(LA+LB)*k-.1,xR,zF,y0+FH-.1);
+    }
+    // chiếu nghỉ / sàn tầng trước cửa thang
+    const landM=mat(0xa8774a,{roughness:.5});
+    for(let i=1;i<n;i++){
+      box(W+2*SW+.06,.18,1.4,landM,0,i*FH-.09,zF+.7);
+      const fr=new THREE.Mesh(new THREE.PlaneGeometry(W+2*SW+.06,.95),railG);fr.position.set(0,i*FH+.48,zF+1.4);root.add(fr);
+      box(W+2*SW+.06,.03,.04,steel,0,i*FH+.96,zF+1.4);
+    }
+  }
+  if(st.place==='ngoai'){const wallM=mat(0xbfb9ae,{roughness:.95});box(W+3.6,n*FH+.6,.2,wallM,-1.2,(n*FH+.6)/2,-D/2-.35);}
+  // trụ đứng
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz2])=>box(p,H,p,frameM,sx*(W/2-p/2),H/2,sz2*(D/2-p/2)));
+  // đà ngang mỗi tầng + đỉnh
+  const beam=(y,t)=>{box(W,t,p,frameM,0,y,D/2-p/2);box(W,t,p,frameM,0,y,-D/2+p/2);box(p,t,D,frameM,W/2-p/2,y,0);box(p,t,D,frameM,-W/2+p/2,y,0);};
+  beam(.04,.08);beam(H-.04,.08);
+  if(st.model!=='signature') for(let i=1;i<n;i++) beam(i*FH,.06);
+  if(st.model==='base') for(let i=0;i<n;i++) beam(i*FH+FH*.5,.035);
+  // vách: kính / tôn theo lựa chọn, trừ ô có cửa
+  const faces={B:{w:W,pos:(y,h)=>[0,y,D/2-p/2],rot:0},A:{w:D,pos:(y,h)=>[W/2-p/2,y,0],rot:Math.PI/2},C:{w:D,pos:(y,h)=>[-W/2+p/2,y,0],rot:Math.PI/2},R:{w:W,pos:(y,h)=>[0,y,-D/2+p/2],rot:0}};
+  const panel=(face,y0,h,isDoor,floorIdx)=>{
+    const f=faces[face];
+    const addPane=(yy,hh,material)=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(f.w-p*2,hh),material);const ps=f.pos(yy+hh/2);pl.position.set(ps[0],ps[1],ps[2]);pl.rotation.y=f.rot;root.add(pl);};
+    if(isDoor){ // cửa tầng
+      const dw=Math.min(1.0,f.w-.4), dh=2.1, ps=f.pos(y0);
+      const grp=new THREE.Group();grp.position.set(ps[0],y0,ps[2]);grp.rotation.y=f.rot;root.add(grp);
+      const fr=st.model==='signature'?.02:.05;
+      box(dw+fr*2,fr,.05,doorM,0,dh+fr/2,0,grp);box(fr,dh,.05,doorM,-dw/2-fr/2,dh/2,0,grp);box(fr,dh,.05,doorM,dw/2+fr/2,dh/2,0,grp);
+      const leafM=new THREE.MeshStandardMaterial({color:st.glass==='mo'?0xf0f2f3:0x9fc3d0,transparent:true,opacity:st.glass==='mo'?.85:.55,roughness:.1,metalness:.1,depthWrite:false,side:THREE.DoubleSide});
+      // cửa 2 cánh, bản lề 2 bên, mở quay ra ngoài về 2 phía (hướng chiếu nghỉ)
+      // Size S: cửa 1 cánh bản lề trái; các size khác: 2 cánh, mỗi cánh hụt 5 mm → 2 tấm kính hở nhau 10 mm
+      const one=st.size==='s', s0=face==='C'?1:-1, lw=one?dw:dw/2-.005;
+      (one?[-1]:[-1,1]).forEach(side=>{
+        const piv=new THREE.Group();piv.position.set(side*dw/2,0,.03);grp.add(piv);
+        const cx=-side*lw/2; // tâm cánh tính từ bản lề, hướng vào giữa
+        const leaf=new THREE.Mesh(new THREE.PlaneGeometry(lw,dh),leafM);leaf.position.set(cx,dh/2,0);piv.add(leaf);
+        // bỏ thanh đứng giữa và tay nắm: chỉ giữ thanh trên, dưới và thanh phía bản lề
+        if(st.model!=='signature'){box(lw,.04,.03,doorM,cx,dh-.02,0,piv);box(lw,.04,.03,doorM,cx,.02,0,piv);box(.04,dh,.03,doorM,-side*.02,dh/2,0,piv);}
+        (doorPivots[floorIdx]=doorPivots[floorIdx]||[]).push({piv,s:side<0?s0:-s0});
+      });
+      // mặt tiền nhôm: 2 tấm hông cửa + tấm đầu cửa (cùng màu khung nhôm giếng)
+      const inW=f.w-p*2, sw=Math.max(0,(inW-dw)/2-fr), hh=.32, ht=dh+fr+hh;
+      if(sw>.01)[-1,1].forEach(sd=>box(sw,ht,.04,frameM,sd*(dw/2+fr+sw/2),ht/2,0,grp));
+      box(inW,hh,.04,frameM,0,dh+fr+hh/2,0,grp);
+      // đèn trên đầu cửa: hộp đen nhỏ + mặt đèn sáng phía dưới
+      const lamp=new THREE.Group();lamp.position.set(0,dh+fr+.035,.06);grp.add(lamp);
+      box(.26,.06,.09,mat(0x1a1c1f,{metalness:.4,roughness:.4}),0,0,0,lamp);
+      const lit=new THREE.Mesh(new THREE.BoxGeometry(.12,.006,.05),new THREE.MeshBasicMaterial({color:0xfff3d6}));lit.position.set(0,-.031,.005);lamp.add(lit);
+      const glow=new THREE.Mesh(new THREE.ConeGeometry(.32,.9,24,1,true),new THREE.MeshBasicMaterial({color:0xfff1cc,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide}));glow.position.set(0,-.48,.12);lamp.add(glow);
+      // bảng gọi tầng (trên tấm nhôm hông phải)
+      box(.07,.14,.02,mat(st.panel==='trang'?0xf0f0ee:st.panel==='inox'?0xb7bcc0:0x15171a,{metalness:st.panel==='inox'?.8:.2,roughness:.3}),dw/2+fr+Math.min(.12,sw/2||.12),1.1,.035,grp);
+      // phần trên đầu cửa
+      if(h-ht>.02){if(st.wall!=='none') addPane(y0+ht,h-ht,glassM); else addPane(y0+ht,h-ht,solidM);}
+      return;
+    }
+    if(st.wall==='full') addPane(y0,h,glassM);
+    else if(st.wall==='half'){addPane(y0,h*.4,solidM);addPane(y0+h*.4,h*.6,glassM);}
+    else addPane(y0,h,solidM);
+  };
+  for(let i=0;i<n;i++){
+    const d=doorsOf(i+1);
+    ['B','A','C','R'].forEach(face=>panel(face,i*FH+.08,FH-.08,STAIR?face==='B':(face!=='R'&&d[face]),i));
+  }
+  // phần đỉnh trên tầng cao nhất
+  ['B','A','C','R'].forEach(face=>{const f=faces[face];const pl=new THREE.Mesh(new THREE.PlaneGeometry(f.w-p*2,.82),st.wall==='none'?solidM:glassM);const ps=f.pos(n*FH+.41);pl.position.set(ps[0],ps[1],ps[2]);pl.rotation.y=f.rot;root.add(pl);});
+  box(W,.03,D,mat(0x222428,{transparent:true,opacity:.6}),0,H,0);
+  // trục vít phía sau
+  const screwM=mat(0xb08a3c,{metalness:.8,roughness:.3});
+  const screw=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,H-.2,12),screwM);screw.position.set(0,H/2,-D/2+.14);root.add(screw); // trục vít giữa mặt sau
+  // cabin
+  cabin=new THREE.Group();root.add(cabin);
+  const cw=sz.w/1000, cd=sz.d/1000; cabin.position.z=.08; // chừa 300 phía sau cho trục vít, ray
+  const flM=mat(FLOORS[st.floor].c,{roughness:.55});
+  box(cw,.08,cd,flM,0,.12,0,cabin);
+  const decoM=mat(DECOS[st.deco].c,{roughness:st.deco==='guong'?.2:.6,metalness:st.deco==='guong'?.7:.05});
+  const pnM=mat(st.panel==='trang'?0xf0f0ee:st.panel==='inox'?0xb7bcc0:0x15171a,{metalness:st.panel==='inox'?.8:.2,roughness:.3});
+  const railM=mat(0xc9ccd0,{metalness:.85,roughness:.25});
+  // con tán đồng + giá đỡ nối cabin vào trục vít giữa mặt sau
+  box(.16,.22,.12,screwM,0,.6,-cd/2-.1,cabin);
+  box(.3,.06,.16,mat(0x3a3d42,{metalness:.5}),0,.35,-cd/2-.06,cabin);
+  const ch=2.15, ledM=new THREE.MeshBasicMaterial({color:0xffdca0});
+  // cả 2 dòng: vách sau trang trí, tay vịn, bảng điều khiển
+  box(cw,ch,.04,decoM,0,.16+ch/2,-cd/2+.02,cabin);
+  box(cw*.6,.03,.03,railM,0,1.0,-cd/2+.07,cabin);
+  if(m.cabin){
+    // cabin: thêm vách trái, vách phải, nóc
+    box(.04,ch,cd,decoM,-cw/2+.02,.16+ch/2,0,cabin);
+    box(.04,ch,cd,decoM,cw/2-.02,.16+ch/2,0,cabin);
+    box(cw,.06,cd,mat(0xdedede),0,.16+ch,0,cabin);
+    box(.025,.42,.08,pnM,cw/2-.05,1.2,cd/2-.25,cabin);               // bảng điều khiển trên vách phải, gần cửa
+    if(st.led){box(cw-.1,.02,.02,ledM,0,.16+ch-.06,-cd/2+.05,cabin);box(.02,.02,cd-.1,ledM,-cw/2+.05,.16+ch-.06,0,cabin);box(.02,.02,cd-.1,ledM,cw/2-.05,.16+ch-.06,0,cabin);
+      const pl=new THREE.PointLight(0xffd9a0,.8,3);pl.position.set(0,.16+ch-.3,0);cabin.add(pl);}
+  } else {
+    // sàn nâng: bỏ nóc và vách trái, phải; giữ vách sau
+    box(.08,.42,.025,pnM,cw/2-.12,1.2,-cd/2+.06,cabin);              // bảng điều khiển trên vách sau
+    if(st.led) box(cw-.1,.02,.02,ledM,0,.16+ch-.04,-cd/2+.05,cabin);
+  }
+  cabin.position.y=(st.at-1)*FH;
+  openFloor=0; arriveOpen();
+  fit();
+}
+let target=null, pending=null, openFloor=0, openTimer=null, camTo=null, shaftD=2;
+const doorPivots=[];
+function doorsClosed(){return doorPivots.every(a=>!a||a.every(d=>Math.abs(d.piv.rotation.y)<.02));}
+function arriveOpen(){clearTimeout(openTimer);openTimer=setTimeout(()=>{openFloor=st.at;},500);}
+// máy quay bay tới trước cửa tầng để thấy rõ cửa mở
+function focusDoor(f){const y=(f-1)*FH;camTo={t:new THREE.Vector3(0,y+1.2,shaftD/2+.4),p:new THREE.Vector3(3.4,y+2.6,shaftD/2+(camera.aspect<1?8.5:6.5))};controls.autoRotate=false;}
+function fit(){
+  if(!okGL) return;
+  const n=st.stops,H=n*FH+.9;
+  controls.target.set(0,H*.48,0);
+  const aspect=camera.aspect||1, dist=Math.max(9,H*(aspect<1?3.6:2.3));
+  if(!fit.done){camera.position.set(dist*.55,H*.62,dist*.83);fit.done=true;}
+  controls.update();
+}
+function resize(){
+  if(!okGL) return;
+  const r=cv.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();
+}
+/* ---------- giả lập người đi thang ---------- */
+const clock=okGL?new THREE.Clock():null;
+let person=null, sim=null;
+function makePerson(){
+  const g=new THREE.Group();
+  const shirt=mat(0x2f6f9f,{roughness:.8}), pants=mat(0x2a2c30,{roughness:.8}), skin=mat(0xd9a77f,{roughness:.7}), hair=mat(0x1a1410);
+  const limb=(w,h,d,m,x,y)=>{const p=new THREE.Group();p.position.set(x,y,0);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.y=-h/2;b.castShadow=true;p.add(b);g.add(p);return p;};
+  const legL=limb(.13,.86,.15,pants,-.09,.88), legR=limb(.13,.86,.15,pants,.09,.88);
+  const torso=new THREE.Mesh(new THREE.BoxGeometry(.38,.58,.22),shirt);torso.position.y=1.17;torso.castShadow=true;g.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),skin);head.position.y=1.6;g.add(head);
+  const hr=new THREE.Mesh(new THREE.SphereGeometry(.115,16,12,0,Math.PI*2,0,Math.PI*.5),hair);hr.position.y=1.62;g.add(hr);
+  const armL=limb(.09,.6,.1,shirt,-.25,1.43), armR=limb(.09,.6,.1,shirt,.25,1.43);
+  scene.add(g);
+  return {g,legL,legR,armL,armR,phase:0};
+}
+function doorOpen(f){const a=doorPivots[f-1];return !!a&&a.every(d=>Math.abs(d.piv.rotation.y)>1.3);}
+function setFloorBtns(f){document.querySelectorAll('#floors button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==String(f)));}
+function simMsg(t){$('simMsg').textContent=t;}
+function startSim(){
+  if(!okGL) return;
+  const from=+$('simFrom').value, to=+$('simTo').value;
+  if(from===to){simMsg('Chọn tầng đến khác tầng đang đứng');return;}
+  if(!person) person=makePerson();
+  const y=(from-1)*FH;
+  person.g.visible=true;person.g.position.set(.35,y,shaftD/2+1.0);person.g.rotation.y=Math.PI;
+  sim={stage:'call',from,to,t:0};
+  focusDoor(from);$('simGo').disabled=true;
+  simMsg('Người ở '+(from===1?'tầng trệt':'lầu '+(from-1))+' bấm nút gọi thang');
+}
+function walk(p,dt,on){p.phase+=on?dt*7:0;const a=on?Math.sin(p.phase)*.55:p.legL.rotation.x*.8;p.legL.rotation.x=a;p.legR.rotation.x=-a;p.armL.rotation.x=-a*.7;if(sim&&sim.stage!=='call')p.armR.rotation.x=a*.7;}
+function moveTo(p,x,z,dt,speed){const v=new THREE.Vector2(x-p.g.position.x,z-p.g.position.z),d=v.length();if(d<.02)return true;const s=Math.min(d,speed*dt);p.g.position.x+=v.x/d*s;p.g.position.z+=v.y/d*s;p.g.rotation.y=Math.atan2(v.x,v.y);return false;}
+function simStep(dt){
+  if(!sim||!person) return;
+  const p=person, D2=shaftD/2; sim.t+=dt;
+  if(sim.stage==='call'){
+    p.armR.rotation.x=-Math.min(1.25,sim.t*3);          // giơ tay bấm nút gọi
+    if(sim.t>1.1){p.armR.rotation.x=0;
+      if(st.at===sim.from&&target===null&&pending===null){clearTimeout(openTimer);openFloor=sim.from;}
+      else{clearTimeout(openTimer);openFloor=0;st.at=sim.from;pending=(sim.from-1)*FH;setFloorBtns(sim.from);}
+      sim.stage='wait';simMsg('Thang đang chạy tới đón…');}
+  } else if(sim.stage==='wait'){
+    walk(p,dt,false);
+    if(target===null&&pending===null&&st.at===sim.from&&doorOpen(sim.from)){sim.stage='in';simMsg('Cửa mở, người bước vào cabin');}
+  } else if(sim.stage==='in'){
+    const done=moveTo(p,0,.08,dt,.9); walk(p,dt,!done);
+    p.g.position.y=(sim.from-1)*FH+(p.g.position.z<D2-.05?.16:0);
+    if(done){p.g.rotation.y+=(0-p.g.rotation.y)*.15; if(Math.abs(p.g.rotation.y)<.03){p.g.rotation.y=0;
+      clearTimeout(openTimer);openFloor=0;st.at=sim.to;pending=(sim.to-1)*FH;setFloorBtns(sim.to);focusDoor(sim.to);
+      sim.stage='ride';simMsg('Đóng cửa, thang chạy lên '+(sim.to===1?'tầng trệt':'lầu '+(sim.to-1)));}}
+  } else if(sim.stage==='ride'){
+    walk(p,dt,false); p.g.position.y=cabin.position.y+.16;
+    if(target===null&&pending===null&&doorOpen(sim.to)){sim.stage='out';simMsg('Tới nơi, cửa mở, người bước ra');}
+  } else if(sim.stage==='out'){
+    const done=moveTo(p,.2,D2+1.3,dt,.9); walk(p,dt,!done);
+    p.g.position.y=(sim.to-1)*FH+(p.g.position.z<D2-.05?.16:0);
+    if(done){walk(p,dt,false);sim=null;$('simGo').disabled=false;simMsg('Đã tới '+($('simTo').selectedOptions[0]||{}).textContent+'. Bấm Gọi thang để thử lại.');}
+  }
+}
+function loop(){
+  if(okGL){
+    // cửa: đóng hết trước khi chạy, tới tầng thì mở cửa tầng đó
+    if(camTo){controls.target.lerp(camTo.t,.06);camera.position.lerp(camTo.p,.06);if(camera.position.distanceTo(camTo.p)<.02)camTo=null;}
+    doorPivots.forEach((a,i)=>{if(!a)return;a.forEach(d=>{const want=(i+1===openFloor)?d.s*1.7:0;d.piv.rotation.y+=(want-d.piv.rotation.y)*.07;});});
+    if(pending!==null&&doorsClosed()){target=pending;pending=null;}
+    if(cabin&&target!==null){const y=cabin.position.y,dy=target-y;const step=Math.sign(dy)*Math.min(Math.abs(dy),.03);cabin.position.y=y+step;if(Math.abs(dy)<.001){cabin.position.y=target;target=null;arriveOpen();}}
+    simStep(Math.min(.05,clock.getDelta()));
+    controls.update();renderer.render(scene,camera);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- sự kiện ---------- */
+function save(){try{localStorage.setItem('thelift3d3',JSON.stringify(st));}catch(e){}}
+function refresh(rebuild){renderUI();if(rebuild!==false)build();save();}
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600);}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='infoX'){$('info').hidden=true;return;}
+  if(b.id==='simGo'){startSim();return;}
+  if(b.dataset.f&&sim){toast('Đang giả lập, chờ người ra khỏi thang');return;}
+  if(b.dataset.acc){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);$(b.dataset.acc).hidden=!open;return;}
+  if(b.dataset.door){const d=doorsOf(st.dfl);const k=b.dataset.door,v=b.dataset.v==='1';
+    if(!v&&SIDES.filter(s=>d[s[0]]).length===1&&d[k]){toast('Mỗi tầng cần ít nhất 1 cửa');return;}
+    d[k]=v;refresh();return;}
+  if(b.dataset.f){const f=+b.dataset.f;focusDoor(f);if(f===st.at&&target===null&&pending===null){clearTimeout(openTimer);openFloor=openFloor===f?0:f;return;}clearTimeout(openTimer);openFloor=0;st.at=f;pending=(f-1)*FH;document.querySelectorAll('#floors button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==String(f)));save();return;}
+  if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;
+    if(k==='stops'){st.stops=+v;if(st.at>st.stops)st.at=1;if(st.dfl>st.stops)st.dfl=1;fit.done=false;}
+    else if(k==='doorSame'||k==='led') st[k]=v==='1';
+    else st[k]=v;
+    if(k==='model'){$('info').hidden=false;}
+    refresh();return;}
+  if(b.dataset.close!==undefined){b.closest('.modal').hidden=true;return;}
+  if(b.id==='btnPrice'){const c=calc();$('mPrice').textContent=c.txt;$('mRows').innerHTML=c.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');$('mSum').textContent=summary();$('modal').hidden=false;return;}
+  if(b.id==='btnArch'){$('arch').hidden=false;return;}
+  if(b.id==='btnReset'){st=JSON.parse(JSON.stringify(DEF));fit.done=false;refresh();toast('Đã đặt lại cấu hình');return;}
+  if(b.id==='btnShare'||b.id==='btnCopy'){const t=summary();
+    const sel=()=>{if(b.id==='btnCopy'){const r=document.createRange();r.selectNodeContents($('mSum'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Đã bôi đen, bấm giữ để chép');}else toast('Máy không cho chép tự động');};
+    try{navigator.clipboard.writeText(t).then(()=>toast('Đã chép cấu hình. Dán vào Zalo 0902 96 35 75'),sel);}catch(err){sel();}
+    return;}
+});
+$('doorFloor').addEventListener('change',e=>{st.dfl=+e.target.value;renderUI();});
+['f-name','f-phone','f-addr'].forEach(id=>$(id).addEventListener('input',()=>{$('mSum').textContent=summary();}));
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.hidden=true;});
+$('arch').addEventListener('click',e=>{if(e.target.id==='arch')e.target.hidden=true;});
+window.addEventListener('resize',resize);
+if(window.ResizeObserver) new ResizeObserver(resize).observe(cv.parentElement);
+
+renderUI();
+if(okGL){resize();build();loop();}
+else{$('info').innerHTML='<h2>Không mở được hình 3D</h2><p>Trình duyệt này chưa bật WebGL. Các mục chọn và giá vẫn dùng bình thường.</p>';}
+})();
+</script>
+
+</body></html>
