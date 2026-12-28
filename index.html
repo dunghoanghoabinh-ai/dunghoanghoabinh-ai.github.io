@@ -115,6 +115,37 @@
     .colour-stage { aspect-ratio: auto; height: 420px; }
   }
 </style>
+<style>
+  /* dau trang moi + so do 8 linh kien (28/12/2026) */
+  .lk-ben { list-style: none; padding: 0; border-top: 1px solid #d6d3cb; }
+  .lk-ben li { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #d6d3cb; font-weight: 600; font-size: 18px; }
+  .lk-ben svg { width: 20px; height: 20px; flex: none; }
+  main > .hero.hero--lk { height: auto; min-height: 100vh; min-height: 100svh; }
+  .hero--lk h1#hero-h { font-size: clamp(36px, 4vw, 56px); line-height: 1.08; max-width: none; text-wrap: balance; }
+  main > .section.lk { height: auto; min-height: 0; display: block; background: #fff; }
+  main > .section.lk > .wrap { height: auto; display: block; }
+  .lk h2 { font-size: clamp(34px, 4vw, 52px); line-height: 1.1; }
+  .lk-lead { font-size: 19px; margin: 16px 0 0; max-width: 36em; }
+  .lk-figs svg { display: block; width: 100%; height: auto; }
+  .lk-figs .lk-lift { margin: 20px -12px 0; width: calc(100% + 24px); max-width: none; }
+  .lk-zoom { border: 2px solid #c8262b; border-radius: 20px; padding: 14px 12px 0; background: #f3f2ee; margin-top: 8px; overflow: hidden; }
+  .lk-zoom h3 { margin: 0 0 0 6px; font: 700 18px/1.55 var(--font-text); letter-spacing: 0; color: #c8262b; }
+  .lk-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; }
+  .lk-list li { display: flex; gap: 14px; padding: 13px 0; border-top: 1px solid #d6d3cb; }
+  .lk-n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #c8262b; color: #fff; display: grid; place-items: center; font-size: 15px; }
+  .lk-list strong { font-weight: 600; } .lk-list span { display: block; color: #4d535b; font-size: 16px; }
+  .lk-list em { font-style: normal; font-size: 13px; font-weight: 600; color: #c8262b; margin-left: 8px; white-space: nowrap; }
+  @media (min-width: 900px) {
+    .lk-figs { display: grid; grid-template-columns: 5fr 6fr; gap: 40px; align-items: center; margin-top: 24px; }
+    .lk-figs .lk-lift { margin: 0; width: 100%; }
+    .lk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+  }
+  @media (max-width: 1023px) {
+    main > .hero.hero--lk { --photo: 0px; display: flex; flex-direction: column; padding: calc(var(--nav) + 28px) 0 0; }
+    main > .hero.hero--lk > .wrap { height: auto; display: block; }
+    main > .hero.hero--lk > .hero__bg { position: static; order: 2; height: min(86vw, 440px); margin-top: 32px; }
+  }
+</style>
 </head>
 <body>
 <!-- type: product (site-kind other) · what is sold: thang máy trục vít gia đình · main action: Đăng ký khảo sát miễn phí
@@ -152,16 +183,24 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+  <section class="hero hero--photo hero--lk" data-enter data-calm="left" aria-labelledby="hero-h">
     <img class="hero__bg" src="img/hero-nha.jpg" alt="Thang thelift+ khung nhôm xanh trong phòng khách hai tầng" style="--ly-pos: 62% 50%; --ly-pos-phone: 60% 50%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Thang máy trục vít cho nhà phố đã xây xong</h1>
-        <p class="hero__lead">Doanh nghiệp Việt làm chủ công nghệ lõi trục vít, sản xuất tại Việt Nam. Hố pit 70 mm, không cần phòng máy. Từ 450 triệu cho nhà 4 tầng.</p>
+        <h1 id="hero-h">Doanh nghiệp Việt đã làm chủ được trục vít, sao phải chờ hàng nhập?</h1>
+        <ul class="lk-ben"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500l4.500 4.500L17 5" fill="none" stroke="#c8262b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Giá hợp lý hơn</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500l4.500 4.500L17 5" fill="none" stroke="#c8262b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Linh kiện có sẵn</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500l4.500 4.500L17 5" fill="none" stroke="#c8262b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Sửa nhanh, không chờ hãng</li></ul>
+        <p class="hero__lead">Thang máy trục vít cho nhà phố đã xây xong, sản xuất tại Việt Nam. Hố pit 70&nbsp;mm, không cần phòng máy. Từ 450 triệu cho nhà 4 tầng.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#lien-he">Đăng ký khảo sát miễn phí<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#gia">Xem bảng giá</a></div>
       </div>
     </div></div>
   </section>
+
+  <section class="section lk" id="linh-kien" aria-labelledby="lk-h"><div class="wrap">
+<h2 id="lk-h">8 linh kiện cốt lõi của thang trục vít</h2>
+<p class="lk-lead">Ít linh kiện, linh kiện phổ thông, có sẵn tại Việt Nam. Hư là thay nhanh, không chờ hàng nước ngoài.</p>
+<div class="lk-figs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 20 1080 1570" role="img" aria-label="Thang máy trục vít nhìn từ phía sau, có chú thích trục vít, tủ điện PLC, nguồn dự phòng, cửa tầng tự động và cabin" class="lk-lift"><image href="img/so-do-thang.webp" x="0" y="0" width="1000" height="1600"/><rect x="452" y="990" width="196" height="178" rx="22" fill="none" stroke="#c8262b" stroke-width="5"/><path d="M758 330L574 372" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="574" cy="372" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="799" cy="330" r="29" fill="#c8262b"/><text x="799" y="343" text-anchor="middle" fill="#fff" font-size="37" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">1</text><text x="842" y="344" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Trục vít</text><path d="M758 850L640 868" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="640" cy="868" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="799" cy="850" r="29" fill="#c8262b"/><text x="799" y="863" text-anchor="middle" fill="#fff" font-size="37" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">6</text><text x="842" y="842" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Tủ điện</text><text x="842" y="886" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">PLC</text><path d="M758 1190L648 1152" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="648" cy="1152" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="799" cy="1190" r="29" fill="#c8262b"/><text x="799" y="1203" text-anchor="middle" fill="#fff" font-size="37" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">7</text><text x="842" y="1182" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Nguồn</text><text x="842" y="1226" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">dự phòng</text><path d="M225 300L352 390" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="352" cy="390" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="-5" cy="300" r="29" fill="#c8262b"/><text x="-5" y="313" text-anchor="middle" fill="#fff" font-size="37" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">8</text><text x="38" y="292" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Cửa tầng</text><text x="38" y="336" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">tự động</text><path d="M170 630L372 748" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="372" cy="748" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><text x="40" y="644" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Cabin</text><path d="M232 1130L452 1080" stroke="#1c2027" stroke-width="3.2" fill="none"/><text x="-10" y="1122" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Cụm truyền</text><text x="-10" y="1166" fill="#1c2027" font-size="40" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">động</text></svg><div><div class="lk-zoom"><h3>Cụm truyền động</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="-85 0 1290 960" role="img" aria-label="Cụm truyền động phóng to: động cơ servo, dây đai, phanh điện từ, đai ốc đồng và trục vít" class="drive"><image href="img/so-do-truyen-dong.webp" x="0" y="0" width="1200" height="1000"/><path d="M838 130L716 130" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="716" cy="130" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="889" cy="130" r="39" fill="#c8262b"/><text x="889" y="148" text-anchor="middle" fill="#fff" font-size="50" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">1</text><text x="942" y="149" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Trục vít</text><path d="M838 465L768 440" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="768" cy="440" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="889" cy="465" r="39" fill="#c8262b"/><text x="889" y="483" text-anchor="middle" fill="#fff" font-size="50" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">5</text><text x="942" y="454" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Phanh</text><text x="942" y="514" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">điện từ</text><path d="M838 650L744 606" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="744" cy="606" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="889" cy="650" r="39" fill="#c8262b"/><text x="889" y="668" text-anchor="middle" fill="#fff" font-size="50" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">2</text><text x="942" y="639" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Đai ốc</text><text x="942" y="699" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">đồng</text><path d="M231 420L560 484" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="560" cy="484" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="-41" cy="420" r="39" fill="#c8262b"/><text x="-41" y="438" text-anchor="middle" fill="#fff" font-size="50" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">4</text><text x="12" y="439" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Dây đai</text><path d="M231 700L330 690" stroke="#1c2027" stroke-width="3.2" fill="none"/><circle cx="330" cy="690" r="9" fill="#c8262b" stroke="#fff" stroke-width="3"/><circle cx="-41" cy="700" r="39" fill="#c8262b"/><text x="-41" y="718" text-anchor="middle" fill="#fff" font-size="50" font-weight="700" font-family="'Be Vietnam Pro',sans-serif">3</text><text x="12" y="689" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">Động cơ</text><text x="12" y="749" fill="#1c2027" font-size="54" font-weight="600" font-family="'Be Vietnam Pro',sans-serif">servo</text></svg></div></div></div>
+<ol class="lk-list"><li><b class="lk-n">1</b><div><strong>Trục vít</strong><em>Sản xuất tại Việt Nam</em><span>Thép, đứng yên suốt chiều cao giếng thang.</span></div></li><li><b class="lk-n">2</b><div><strong>Đai ốc đồng</strong><em>Sản xuất tại Việt Nam</em><span>Quay quanh trục vít, đưa cabin lên xuống.</span></div></li><li><b class="lk-n">3</b><div><strong>Động cơ servo</strong><span>Chạy êm, dừng đúng sàn từng tầng.</span></div></li><li><b class="lk-n">4</b><div><strong>Dây đai</strong><span>Truyền lực từ động cơ sang đai ốc.</span></div></li><li><b class="lk-n">5</b><div><strong>Phanh điện từ</strong><span>Mất điện là phanh hãm lại.</span></div></li><li><b class="lk-n">6</b><div><strong>Tủ điện PLC</strong><span>Điều khiển tầng, cửa và an toàn.</span></div></li><li><b class="lk-n">7</b><div><strong>Nguồn dự phòng</strong><span>Mất điện, thang vẫn chạy chậm về tầng.</span></div></li><li><b class="lk-n">8</b><div><strong>Cửa tầng tự động</strong><span>Cửa đóng và khóa thì thang mới chạy.</span></div></li></ol>
+</div></section>
 
   <section class="section" id="vi-sao" aria-labelledby="vs-h">
     <div class="wrap grid grid--middle">
@@ -172,7 +211,7 @@
         <ul class="rows">
           <li><span class="rows__name">Hố pit 70 mm</span><span class="rows__value">thay cho 1 m</span><p>Thang cáp 350 kg cần hố pit khoảng 1 m. Không đục được sàn thì làm một dốc nhỏ trước cửa.</p></li>
           <li><span class="rows__name">Không cần phòng máy</span><span class="rows__value">0 m² trên mái</span><p>Cụm truyền động nằm gọn trong giếng thang.</p></li>
-          <li><span class="rows__name">Mất điện không rơi</span><span class="rows__value">đai ốc đồng</span><p>Đai ốc ôm trục vít tự giữ cabin, phanh hãm, cứu hộ đưa thang về tầng gần nhất.</p></li>
+          <li><span class="rows__name">Mất điện không rơi</span><span class="rows__value">phanh tự hãm</span><p>Có hệ thống phanh tự hãm khi mất điện, cứu hộ đưa thang về tầng gần nhất.</p></li>
           <li><span class="rows__name">Sửa tại Sài Gòn</span><span class="rows__value">trong 24 giờ</span><p>Linh kiện làm tại xưởng Hòa Bình, kỹ thuật có mặt trong 24 giờ, không chờ hàng ngoại.</p></li>
         </ul>
       </div>
@@ -238,7 +277,7 @@
       </div>
       <div class="parts">
         <div class="tile"><div class="tile__media"><img src="img/he-truc-vit.jpg" alt="Cụm truyền động trục vít thelift+" loading="lazy"></div><div class="tile__head"><h3>Trục vít 4 đầu mối</h3></div><p>Phay lốc xoáy tại xưởng Hòa Bình.</p></div>
-        <div class="tile"><div class="tile__media"><img src="img/con-tan.jpg" alt="Đai ốc đồng gia công CNC" loading="lazy"></div><div class="tile__head"><h3>Đai ốc đồng</h3></div><p>Tự giữ cabin khi mất điện.</p></div>
+        <div class="tile"><div class="tile__media"><img src="img/con-tan.jpg" alt="Đai ốc đồng gia công CNC" loading="lazy"></div><div class="tile__head"><h3>Đai ốc đồng</h3></div><p>Có hệ thống phanh tự hãm khi mất điện.</p></div>
         <div class="tile"><div class="tile__media"><img src="img/servo.jpg" alt="Động cơ servo" loading="lazy"></div><div class="tile__head"><h3>Servo Mitsubishi</h3></div><p>Khởi động và dừng êm, không giật.</p></div>
         <div class="tile"><div class="tile__media"><img src="img/plc.jpg" alt="Bộ điều khiển PLC Mitsubishi FX3U" loading="lazy"></div><div class="tile__head"><h3>PLC Mitsubishi FX3U</h3></div><p>Điều khiển tầng, cửa và an toàn.</p></div>
       </div>
