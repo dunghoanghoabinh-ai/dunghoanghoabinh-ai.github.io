@@ -146,6 +146,20 @@
     main > .hero.hero--lk > .hero__bg { position: static; order: 2; height: min(86vw, 440px); margin-top: 32px; }
   }
 </style>
+<style>
+  /* noi dung moi 29/12/2026 */
+  main > .section.nd-gian { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > .section.nd-gian > .wrap { height: auto; }
+  main > .section.nd-gian#so-sanh { min-height: 0; } main > .section#cong-nghe { height: auto; min-height: 100svh; }
+  .nd-dv { font-weight: 600; }
+  .nd-goi { font-weight: 500; } .nd-goi a { white-space: nowrap; }
+  .nd-bang { width: 100%; border-collapse: collapse; text-align: left; }
+  .nd-bang th, .nd-bang td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+  .nd-bang thead th { font-size: var(--t-small); color: var(--muted); }
+  .nd-bang tbody th { font-weight: 500; }
+  .nd-an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 1023px) { #bao-hanh { margin-top: var(--s-7); } }
+</style>
 </head>
 <body>
 <!-- type: product (site-kind other) · what is sold: thang máy trục vít gia đình · main action: Đăng ký khảo sát miễn phí
@@ -189,8 +203,9 @@
       <div class="hero__text">
         <h1 id="hero-h">Doanh nghiệp Việt đã làm chủ được trục vít, sao phải chờ hàng nhập?</h1>
         <ul class="lk-ben"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500l4.500 4.500L17 5" fill="none" stroke="#c8262b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Giá hợp lý hơn</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500l4.500 4.500L17 5" fill="none" stroke="#c8262b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Linh kiện có sẵn</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500l4.500 4.500L17 5" fill="none" stroke="#c8262b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Sửa nhanh, không chờ hãng</li></ul>
-        <p class="hero__lead">Thang máy trục vít cho nhà phố đã xây xong, sản xuất tại Việt Nam. Hố pit 70&nbsp;mm, không cần phòng máy. Từ 450 triệu cho nhà 4 tầng.</p>
+        <p class="hero__lead"><b class="nd-dv">Doanh nghiệp Việt làm chủ công nghệ lõi trục vít, sản xuất tại Việt Nam.</b> Thang máy trục vít cho nhà phố đã xây xong. Hố pit 70&nbsp;mm, không cần phòng máy. Từ 450 triệu cho nhà 4 tầng.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#lien-he">Đăng ký khảo sát miễn phí<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#gia">Xem bảng giá</a></div>
+        <p class="nd-goi">Gọi hoặc Zalo <a href="tel:0902963575">0902 96 35 75</a></p>
       </div>
     </div></div>
   </section>
@@ -202,17 +217,19 @@
 <ol class="lk-list"><li><b class="lk-n">1</b><div><strong>Trục vít</strong><em>Sản xuất tại Việt Nam</em><span>Thép, đứng yên suốt chiều cao giếng thang.</span></div></li><li><b class="lk-n">2</b><div><strong>Đai ốc đồng</strong><em>Sản xuất tại Việt Nam</em><span>Quay quanh trục vít, đưa cabin lên xuống.</span></div></li><li><b class="lk-n">3</b><div><strong>Động cơ servo</strong><span>Chạy êm, dừng đúng sàn từng tầng.</span></div></li><li><b class="lk-n">4</b><div><strong>Dây đai</strong><span>Truyền lực từ động cơ sang đai ốc.</span></div></li><li><b class="lk-n">5</b><div><strong>Phanh điện từ</strong><span>Mất điện là phanh hãm lại.</span></div></li><li><b class="lk-n">6</b><div><strong>Tủ điện PLC</strong><span>Điều khiển tầng, cửa và an toàn.</span></div></li><li><b class="lk-n">7</b><div><strong>Nguồn dự phòng</strong><span>Mất điện, thang vẫn chạy chậm về tầng.</span></div></li><li><b class="lk-n">8</b><div><strong>Cửa tầng tự động</strong><span>Cửa đóng và khóa thì thang mới chạy.</span></div></li></ol>
 </div></section>
 
-  <section class="section" id="vi-sao" aria-labelledby="vs-h">
+  <section class="section nd-gian" id="vi-sao" aria-labelledby="vs-h">
     <div class="wrap grid grid--middle">
       <div class="span-6">
         <div class="section-head">
           <h2 id="vs-h">Nhà cũ, cha mẹ lớn tuổi. <span class="muted">Thang trục vít lắp vào mà không phải đập nhà.</span></h2>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Hố pit 70 mm</span><span class="rows__value">thay cho 1 m</span><p>Thang cáp 350 kg cần hố pit khoảng 1 m. Không đục được sàn thì làm một dốc nhỏ trước cửa.</p></li>
+          <li><span class="rows__name">Hố pit 70 mm</span><span class="rows__value">thay cho 1 m</span><p>Lắp được cho nhà đã xây xong. Không đục được sàn thì làm một dốc nhỏ trước cửa.</p></li>
           <li><span class="rows__name">Không cần phòng máy</span><span class="rows__value">0 m² trên mái</span><p>Cụm truyền động nằm gọn trong giếng thang.</p></li>
           <li><span class="rows__name">Mất điện không rơi</span><span class="rows__value">phanh tự hãm</span><p>Có hệ thống phanh tự hãm khi mất điện, cứu hộ đưa thang về tầng gần nhất.</p></li>
-          <li><span class="rows__name">Sửa tại Sài Gòn</span><span class="rows__value">trong 24 giờ</span><p>Linh kiện làm tại xưởng Hòa Bình, kỹ thuật có mặt trong 24 giờ, không chờ hàng ngoại.</p></li>
+          <li><span class="rows__name">Êm cho người lớn tuổi</span><span class="rows__value">0,15 m/s</span><p>Không cáp, không đối trọng.</p></li>
+          <li><span class="rows__name">Ít linh kiện, có sẵn tại Việt Nam</span><span class="rows__value">trong 24 giờ</span><p>Linh kiện phổ thông, hư là thay nhanh. Kỹ thuật có mặt trong 24 giờ tại TP. Hồ Chí Minh.</p></li>
+          <li><span class="rows__name">Bảo hành dài</span><span class="rows__value">5 năm</span><p>Cho Lite, Classic, Signature. Gói Base 3 năm, riêng trục vít 5 năm.</p></li>
         </ul>
       </div>
       <figure class="split-photo span-5 start-8" data-moment="picture-develops"><img src="img/ct-01.jpg" alt="Cabin vân gỗ, đèn LED hắt sáng, cửa kính mở" width="619" height="1100" loading="lazy" data-source="client" data-subject="cabin thang thelift+"></figure>
@@ -224,10 +241,10 @@
       <div class="group">
         <div class="section-head">
           <h2 id="gia-h">Bảng giá 4 dòng thang. <span class="muted">Trọn gói nhà 4 điểm dừng, đã gồm VAT.</span></h2>
-          <p>Giá gồm giếng khung nhôm kính, cửa tầng tự động, vận chuyển, lắp đặt và kiểm định. Thêm 1 điểm dừng +90 triệu, bớt 1 điểm −70 triệu.</p>
+          <p>Cả bốn gói đều dùng PLC Mitsubishi FX3U, tốc độ 0,15 m/s, từ 2 đến 6 điểm dừng. Giá gồm giếng khung nhôm kính, cửa tầng tự động, vận chuyển, lắp đặt và kiểm định. Thêm 1 điểm dừng +90 triệu, bớt 1 điểm −70 triệu.</p>
         </div>
         <div class="plans">
-          <article class="card card--plan"><div class="plan__img"><img src="img/mau-trang.jpg" alt="Thang khung nhôm trắng" class="cut" loading="lazy"></div><h3>Base</h3><p class="muted">Nhà xây mới</p><div class="price"><span class="t-stat">450</span><span>triệu</span></div><dl><dt>Động cơ</dt><dd>Servo Delta</dd><dt>Khung</dt><dd>Sơn tĩnh điện</dd><dt>Kính</dt><dd>8,38 mm</dd><dt>Bảo hành</dt><dd>3 năm</dd></dl></article>
+          <article class="card card--plan"><div class="plan__img"><img src="img/mau-trang.jpg" alt="Thang khung nhôm trắng" class="cut" loading="lazy"></div><h3>Base</h3><p class="muted">Nhà xây mới</p><div class="price"><span class="t-stat">450</span><span>triệu</span></div><dl><dt>Động cơ</dt><dd>Servo Delta</dd><dt>Khung</dt><dd>Sơn tĩnh điện</dd><dt>Kính</dt><dd>8,38 mm</dd><dt>Bảo hành</dt><dd>3 năm, trục vít 5 năm</dd></dl></article>
           <article class="card card--plan is-featured"><h3>Lite · sàn nâng</h3><p class="muted">Nhà cải tạo, người lớn tuổi</p><div class="price"><span class="t-stat">690</span><span>triệu</span></div><dl><dt>Động cơ</dt><dd>Servo Mitsubishi</dd><dt>Khung</dt><dd>Nhôm mạ anod</dd><dt>Kính</dt><dd>10,38 mm</dd><dt>Bảo hành</dt><dd>5 năm</dd></dl><div class="plan__img plan__img--end"><img src="img/san-nang.jpg" alt="Thang sàn nâng khung nhôm champagne cạnh cầu thang" loading="lazy"></div></article>
           <article class="card card--plan"><div class="plan__img"><img src="img/loft-den.jpg" alt="Thang cabin kính khung nhôm đen" loading="lazy"></div><h3>Classic · cabin</h3><p class="muted">Nhà phố, biệt thự</p><div class="price"><span class="t-stat">850</span><span>triệu</span></div><dl><dt>Động cơ</dt><dd>Servo Mitsubishi</dd><dt>Khung</dt><dd>Nhôm mạ anod</dd><dt>Kính</dt><dd>10,38 mm</dd><dt>Bảo hành</dt><dd>5 năm</dd></dl></article>
           <article class="card card--plan"><h3>Signature</h3><p class="muted">Biệt thự, lắp ngoài trời</p><div class="price"><span class="t-stat">1,05–1,3</span><span>tỷ</span></div><dl><dt>Động cơ</dt><dd>Servo Mitsubishi</dd><dt>Khung</dt><dd>Màu theo nội thất</dd><dt>Kính</dt><dd>10,38 mm liền</dd><dt>Bảo hành</dt><dd>5 năm</dd></dl><div class="plan__img plan__img--end"><img src="img/mau-nau-thu.jpg" alt="Thang khung nhôm nâu thu" class="cut" loading="lazy"></div></article>
@@ -273,11 +290,11 @@
     <div class="wrap stack-6">
       <div class="section-head">
         <h2 id="cn-h">Trục vít đứng yên, đai ốc đồng bò theo ren. <span class="muted">Servo dừng đúng cao độ sàn từng tầng.</span></h2>
-        <p>Trục vít me thép 4 đầu mối đứng suốt chiều cao giếng. Servo trên cabin quay đai ốc đồng, cabin lên xuống theo ren, không cáp, không đối trọng. Tốc độ 0,15 m/s, 2 đến 6 điểm dừng.</p>
+        <p>Trục vít thép 4 đầu mối đứng suốt chiều cao giếng, ren gia công trên máy CNC. Động cơ servo và PLC Mitsubishi FX3U điều khiển để cabin dừng đúng mặt sàn từng tầng. Không cáp, không đối trọng, không phòng máy.</p>
       </div>
       <div class="parts">
         <div class="tile"><div class="tile__media"><img src="img/he-truc-vit.jpg" alt="Cụm truyền động trục vít thelift+" loading="lazy"></div><div class="tile__head"><h3>Trục vít 4 đầu mối</h3></div><p>Phay lốc xoáy tại xưởng Hòa Bình.</p></div>
-        <div class="tile"><div class="tile__media"><img src="img/con-tan.jpg" alt="Đai ốc đồng gia công CNC" loading="lazy"></div><div class="tile__head"><h3>Đai ốc đồng</h3></div><p>Có hệ thống phanh tự hãm khi mất điện.</p></div>
+        <div class="tile"><div class="tile__media"><img src="img/con-tan.jpg" alt="Đai ốc đồng gia công CNC" loading="lazy"></div><div class="tile__head"><h3>Đai ốc đồng</h3></div><p>Ăn khớp với trục vít, mang cabin đi lên hoặc đi xuống.</p></div>
         <div class="tile"><div class="tile__media"><img src="img/servo.jpg" alt="Động cơ servo" loading="lazy"></div><div class="tile__head"><h3>Servo Mitsubishi</h3></div><p>Khởi động và dừng êm, không giật.</p></div>
         <div class="tile"><div class="tile__media"><img src="img/plc.jpg" alt="Bộ điều khiển PLC Mitsubishi FX3U" loading="lazy"></div><div class="tile__head"><h3>PLC Mitsubishi FX3U</h3></div><p>Điều khiển tầng, cửa và an toàn.</p></div>
       </div>
@@ -299,14 +316,16 @@
     </div>
   </section>
 
-  <section class="section" id="an-toan" aria-labelledby="at-h">
+  <section class="section nd-gian" id="an-toan" aria-labelledby="at-h">
     <div class="wrap grid grid--middle">
       <div class="span-6">
         <div class="section-head"><h2 id="at-h">An toàn cho người già và trẻ nhỏ</h2></div>
         <ul class="rows">
-          <li><span class="rows__name">Khóa điện cửa tầng</span><p>Thang chỉ chạy khi mọi cửa đã đóng và khóa.</p></li>
-          <li><span class="rows__name">Phanh điện từ, cứu hộ tự động</span><p>Mất điện, phanh tự hãm, thang chạy chậm về tầng gần nhất và mở cửa.</p></li>
-          <li><span class="rows__name">Nút dừng khẩn cấp, cảm biến trôi tầng</span><p>Kèm công tắc hành trình trên và dưới.</p></li>
+          <li><span class="rows__name">Khóa điện cửa tầng</span><p>Thang chỉ chạy khi mọi cửa tầng đã đóng và khóa.</p></li>
+          <li><span class="rows__name">Phanh điện từ</span><p>Có hệ thống phanh tự hãm khi mất điện.</p></li>
+          <li><span class="rows__name">Nguồn dự phòng</span><p>Mất điện, thang vẫn chạy chậm về tầng gần nhất và mở cửa.</p></li>
+          <li><span class="rows__name">Cứu hộ bằng tay trong cabin</span><p>Bấm nút dừng khẩn cấp rồi giữ nút cửa, thang chạy tới tầng gần nhất.</p></li>
+          <li><span class="rows__name">Cảm biến và công tắc</span><p>Nút dừng khẩn cấp, cảm biến trôi tầng, công tắc hành trình trên và dưới.</p></li>
           <li><span class="rows__name">Kiểm định trước bàn giao</span><p>Theo QCVN 32:2018/BLĐTBXH về thang máy gia đình.</p></li>
         </ul>
       </div>
@@ -338,30 +357,59 @@
     </div>
   </section>
 
-  <section class="section" id="quy-trinh" aria-labelledby="qt-h">
+  <section class="section nd-gian" id="quy-trinh" aria-labelledby="qt-h">
     <div class="wrap grid grid--middle">
         <div class="span-6">
           <div class="section-head"><h2 id="qt-h">Từ khảo sát đến bàn giao khoảng 70 ngày</h2></div>
-          <ol class="rows">
-            <li><span class="rows__name">Khảo sát miễn phí</span><span class="rows__value">ngày 0</span><p>Đo giếng thang, tư vấn cỡ thang.</p></li>
-            <li><span class="rows__name">Báo giá, bản vẽ</span><span class="rows__value">1–3 ngày</span><p>Chọn màu nhôm, loại cửa.</p></li>
-            <li><span class="rows__name">Ký hợp đồng, đặt cọc 40%</span><span class="rows__value">ký</span><p>Xác nhận bản vẽ giếng thang.</p></li>
-            <li><span class="rows__name">Giao thiết bị, đợt 2: 40%</span><span class="rows__value">60 ngày</span><p>Thang làm tại xưởng Hòa Bình.</p></li>
-            <li><span class="rows__name">Lắp đặt, kiểm định, 20%</span><span class="rows__value">10 ngày</span><p>Bàn giao, hướng dẫn sử dụng.</p></li>
-          </ol>
+          <table class="nd-bang "><thead><tr><th scope="col">Bước</th><th scope="col">Thời gian</th><th scope="col">Thanh toán</th></tr></thead><tbody>
+            <tr><th scope="row">Khảo sát miễn phí tận nhà</th><td>Ngày 0</td><td></td></tr>
+            <tr><th scope="row">Báo giá và bản vẽ</th><td>1–3 ngày</td><td></td></tr>
+            <tr><th scope="row">Ký hợp đồng</th><td></td><td>Đặt cọc 40%</td></tr>
+            <tr><th scope="row">Sản xuất và giao thiết bị</th><td>Khoảng 60 ngày</td><td>Đợt 2: 40%</td></tr>
+            <tr><th scope="row">Lắp đặt, kiểm định, bàn giao</th><td>Khoảng 10 ngày</td><td>20% còn lại</td></tr>
+          </tbody></table>
         </div>
         <figure class="split-photo span-5 start-8"><img src="img/ct-12.jpg" alt="Đội lắp đặt thelift+ tại công trình" loading="lazy"></figure>
       </div>
   </section>
 
-  <section class="section" id="hoi-dap" aria-labelledby="hd-h">
+  <section class="section nd-gian" id="so-sanh" aria-labelledby="ss-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="ss-h">So với thang cáp kéo truyền thống</h2>
+          <p>Thang trục vít chậm hơn thang cáp, đổi lại êm hơn cho người lớn tuổi và dễ lắp cho nhà đã xây xong.</p>
+        </div>
+          <table class="nd-bang "><thead><tr><th scope="col"><span class="nd-an">Tiêu chí</span></th><th scope="col">Thang trục vít</th><th scope="col">Thang cáp kéo</th></tr></thead><tbody>
+            <tr><th scope="row">Hố pit</th><td>70 mm</td><td>Khoảng 1 m (thang cáp 350 kg)</td></tr>
+            <tr><th scope="row">Cách nâng cabin</th><td>Trục vít và đai ốc đồng</td><td>Cáp thép và đối trọng</td></tr>
+            <tr><th scope="row">Tốc độ</th><td>0,15 m/s</td><td>Khoảng 0,7–1 m/s</td></tr>
+            <tr><th scope="row">Nhà 5 tầng</th><td>Đi lâu hơn vài chục giây</td><td>Nhanh hơn</td></tr>
+          </tbody></table>
+      </div>
+      <div class="span-5 start-8" id="bao-hanh">
+        <div class="section-head"><h2>Bảo hành và hậu mãi</h2></div>
+        <ul class="rows">
+          <li><span class="rows__name">Lite, Classic, Signature</span><span class="rows__value">5 năm</span><p>Tính từ ngày nghiệm thu.</p></li>
+          <li><span class="rows__name">Base</span><span class="rows__value">3 năm</span><p>Riêng trục vít 5 năm, bảo trì miễn phí 1 năm. Thêm gói Care thì bảo hành lên 5 năm và bảo trì miễn phí 3 năm.</p></li>
+          <li><span class="rows__name">Khi cần sửa</span><span class="rows__value">trong 24 giờ</span><p>Kỹ thuật có mặt trong 24 giờ tại TP. Hồ Chí Minh.</p></li>
+          <li><span class="rows__name">Linh kiện</span><span class="rows__value">có sẵn</span><p>Phổ thông, có sẵn tại Việt Nam, thay nhanh.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section nd-gian" id="hoi-dap" aria-labelledby="hd-h">
     <div class="wrap grid grid--middle">
         <div class="span-6">
           <div class="section-head"><h2 id="hd-h">Hỏi đáp về thang trục vít</h2></div>
           <div class="faq">
-        <details><summary>Thang trục vít chạy chậm hơn thang cáp bao nhiêu?</summary><p>Thang trục vít chạy 0,15 m/s, thang cáp khoảng 0,7–1 m/s. Nhà 5 tầng, đi từ trệt lên tầng trên cùng lâu hơn vài chục giây, đổi lại thang chạy êm cho người lớn tuổi.</p></details>
-        <details><summary>Bảo hành và bảo trì thế nào?</summary><p>Lite, Classic, Signature bảo hành 5 năm từ ngày nghiệm thu. Base bảo hành 3 năm (trục vít 5 năm), bảo trì miễn phí 1 năm; gói Care nâng lên 5 năm.</p></details>
-        <details><summary>Nhà đã xây xong có lắp được không?</summary><p>Được. Thang cần hố pit 70 mm, không cần phòng máy; không đục được sàn thì làm dốc nhỏ trước cửa.</p></details>
+        <details><summary>Nhà tôi đã xây xong, có lắp được không?</summary><p>Được. Thang cần hố pit 70 mm và không cần phòng máy. Không đục được sàn thì làm dốc nhỏ trước cửa.</p></details>
+        <details><summary>Mất điện khi đang đi thì sao?</summary><p>Phanh tự hãm giữ cabin đứng yên, nguồn dự phòng đưa thang chạy chậm về tầng gần nhất và mở cửa.</p></details>
+        <details><summary>Thang có chậm không?</summary><p>Tốc độ 0,15 m/s, chậm hơn thang cáp. Nhà 5 tầng đi lâu hơn vài chục giây, đổi lại êm hơn cho người lớn tuổi.</p></details>
+        <details><summary>Nên chọn gói nào?</summary><p>Base cho nhà xây mới, Lite cho nhà cải tạo và người lớn tuổi, Classic cho nhà phố và biệt thự, Signature cho biệt thự và lắp ngoài trời.</p></details>
+        <details><summary>Bao lâu thì có thang?</summary><p>Khoảng 70 ngày từ khảo sát đến bàn giao.</p></details>
+        <details><summary>Giá bao nhiêu?</summary><p>Gói Base từ 450 triệu cho 4 điểm dừng, đã gồm VAT. Khảo sát miễn phí, báo giá và bản vẽ trong 1–3 ngày.</p></details>
           </div>
         </div>
         <figure class="split-photo span-5 start-8"><img src="img/tk-den-hat.jpg" alt="Thang kính có đèn hắt sáng trong nhà phố" loading="lazy"></figure>
@@ -401,10 +449,10 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Đăng ký khảo sát miễn phí</h2>
-        <p>Kỹ thuật đến đo tận nhà, báo giá và bản vẽ trong 1 đến 3 ngày.</p>
+        <h2 id="close-h">Muốn biết nhà mình lắp được không?</h2>
+        <p>Khảo sát miễn phí tận nhà, báo giá và bản vẽ trong 1–3 ngày. Gọi hoặc Zalo <a href="tel:0902963575">0902 96 35 75</a>.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#lien-he">Đăng ký khảo sát miễn phí<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#lien-he">Đăng ký khảo sát<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -417,7 +465,7 @@
         <div class="span-2 footer__col"><h3>Liên hệ</h3><ul><li><a href="tel:0902963575">0902 96 35 75</a></li><li><a href="#lien-he">Khảo sát</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Công ty CP Kỹ Nghệ Hòa Bình · thangmaytrucvit.vn</span>
+        <span>&copy; 2026 Công ty Cổ phần Kỹ Nghệ Hòa Bình · Xã Bình Hưng, TP. Hồ Chí Minh · 0902 96 35 75</span>
       </div>
     </div>
   </div>
